@@ -105,7 +105,7 @@ Résultat attendu : score environ 85, priorité **chaud**, ligne ajoutée dans l
 | Refus (Yassine, Refuser) | score 8, froid, statut `message refusé, non envoyé` |
 | Doublon (Karim, même e-mail) | aucune ligne ajoutée, aucun message, aucune validation demandée |
 
-Captures dans le dossier `screenshots/`.
+Captures dans le dossier `captures/`.
 
 ## Limites
 
