@@ -1,0 +1,1130 @@
+{
+  "name": "AI Sales Lead Qualification Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "FormaPlus – Demande de service",
+        "formDescription": "Remplissez ce formulaire pour nous présenter votre besoin",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nom complet",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Entreprise",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "E-mail professionnel",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Service demandé",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Développement web"
+                  },
+                  {
+                    "option": "Application mobile"
+                  },
+                  {
+                    "option": "Solution IA / automatisation"
+                  },
+                  {
+                    "option": "Conseil / audit"
+                  },
+                  {
+                    "option": "Autre"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Budget (MAD)",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Rôle dans la décision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Décideur final"
+                  },
+                  {
+                    "option": "Influenceur"
+                  },
+                  {
+                    "option": "Utilisateur"
+                  },
+                  {
+                    "option": "Étudiant / curieux"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Urgence du besoin",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Critique"
+                  },
+                  {
+                    "option": "Haute"
+                  },
+                  {
+                    "option": "Normale"
+                  },
+                  {
+                    "option": "Basse"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Délai souhaité",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Moins d'un mois"
+                  },
+                  {
+                    "option": "1 à 3 mois"
+                  },
+                  {
+                    "option": "3 à 6 mois"
+                  },
+                  {
+                    "option": "Plus de 6 mois"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Description du besoin",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "J'accepte d'être recontacté",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Oui, j'accepte d'être recontacté"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Envoyer ma demande",
+          "showHeaders": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        48
+      ],
+      "id": "869fea15-f6e4-4c9b-bff9-845bf2203b88",
+      "name": "On form submission",
+      "webhookId": "f3a139a8-30ca-43c4-b2c6-584b985c73b6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ae8e1933-5aac-40d9-bc3c-0c9cb9dbf6b2",
+              "name": "nom",
+              "value": "={{ $json['Nom complet'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c706f012-9d9f-4ea4-85d8-4d3a6a76db56",
+              "name": "entreprise",
+              "value": "={{ $json.Entreprise }}",
+              "type": "string"
+            },
+            {
+              "id": "7e0fb65c-f5b3-4090-a3d6-bf1028486b88",
+              "name": "email",
+              "value": "={{ $json['E-mail professionnel'] }}",
+              "type": "string"
+            },
+            {
+              "id": "d4dc96fe-de4b-4197-bd85-de7ad011333b",
+              "name": "service",
+              "value": "={{ $json['Service demandé'] }}",
+              "type": "string"
+            },
+            {
+              "id": "14513261-be76-45df-9f9b-fc520ab47424",
+              "name": "budget",
+              "value": "={{ $json['Budget (MAD)'] }}",
+              "type": "number"
+            },
+            {
+              "id": "359323fd-4b79-4962-8cc2-ecb762635c68",
+              "name": "role",
+              "value": "={{ $json['Rôle dans la décision'] }}",
+              "type": "string"
+            },
+            {
+              "id": "44cd0403-3ec8-4f16-99ff-9f665c1adbbe",
+              "name": "urgence",
+              "value": "={{ $json['Urgence du besoin'] }}",
+              "type": "string"
+            },
+            {
+              "id": "6d40bca9-0d66-48e6-816f-f4ad3d9b6e41",
+              "name": "delai",
+              "value": "={{ $json['Délai souhaité'] }}",
+              "type": "string"
+            },
+            {
+              "id": "836c3871-304e-4f73-a30b-4a91b6902de7",
+              "name": "besoin",
+              "value": "={{ $json['Description du besoin'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        48
+      ],
+      "id": "5fa3ae6d-4a43-4a5a-a4d9-4cd17d006402",
+      "name": "Normaliser champs"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tu analyses la demande d'un prospect pour une entreprise qui propose : développement web, applications mobiles, solutions IA et conseil.\n\nService demandé : {{ $json.service }}\nDescription : {{ $json.besoin }}\n\nRéponds uniquement avec un JSON contenant :\n- type_besoin : une courte catégorie\n- resume : une phrase de résumé\n- adequation : un entier de 0 à 25 (0 = hors offre, 25 = parfaitement dans l'offre)\n- donnees_manquantes : true si la description est trop vague, sinon false",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        448,
+        48
+      ],
+      "id": "00675459-166f-4721-aad8-fd9bb891c0e4",
+      "name": "Extraction besoin (LLM)"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        384,
+        256
+      ],
+      "id": "518ba43e-f814-4694-8af6-acc2940d1b38",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "rChguoOANVKGswKZ",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const brut = $json.text;\nconst propre = brut.replace(/```json|```/g, \"\").trim();\nconst data = JSON.parse(propre);\n\nreturn {\n  json: {\n    ...$('Normaliser champs').item.json,\n    type_besoin: data.type_besoin,\n    resume: data.resume,\n    adequation: data.adequation,\n    donnees_manquantes: data.donnees_manquantes\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        48
+      ],
+      "id": "3b4f648c-b7d1-4b08-9785-0eb15cde172b",
+      "name": "Parser réponse LLM"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = $json;\n\n// Budget (MAD)\nlet pBudget = 3;\nif (d.budget >= 50000) pBudget = 25;\nelse if (d.budget >= 20000) pBudget = 18;\nelse if (d.budget >= 5000) pBudget = 10;\n\n// Rôle\nconst roles = { \"Décideur final\": 20, \"Influenceur\": 12, \"Utilisateur\": 6, \"Étudiant / curieux\": 0 };\nconst pRole = roles[String(d.role).trim()] ?? 0;\n// Urgence\nconst urg = { \"Critique\": 15, \"Haute\": 10, \"Normale\": 5, \"Basse\": 0 };\nconst pUrgence = urg[d.urgence] ?? 0;\n\n// Délai\nconst del = String(d.delai).trim();\nlet pDelai = 0;\nif (del.startsWith(\"Moins\")) pDelai = 15;\nelse if (del.startsWith(\"1 à 3\")) pDelai = 10;\nelse if (del.startsWith(\"3 à 6\")) pDelai = 5;\n\n// Adéquation donnée par le LLM (bornée entre 0 et 25)\nconst pAdeq = Math.max(0, Math.min(25, Number(d.adequation) || 0));\n\nconst score = pBudget + pRole + pUrgence + pDelai + pAdeq;\nconst priorite = score >= 70 ? \"chaud\" : score >= 40 ? \"tiède\" : \"froid\";\n\nreturn {\n  json: {\n    ...d,\n    detail_score: { budget: pBudget, role: pRole, urgence: pUrgence, delai: pDelai, adequation: pAdeq },\n    score,\n    priorite\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        48
+      ],
+      "id": "bd064551-93e1-4d06-9d86-122681c4979c",
+      "name": "Calcul du score"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4",
+          "mode": "list",
+          "cachedResultName": "crm_leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{ $('Calcul du score').item.json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1264,
+        48
+      ],
+      "id": "2630a3fd-0a5a-42ba-ac9d-4bcae0a4adef",
+      "name": "Chercher doublon CRM",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DuSOWJj9lVnqmJJ4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "886b044f-f414-4816-b547-0801587f53de",
+              "leftValue": "={{ $json.email ?? \"\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1536,
+        48
+      ],
+      "id": "c0a4f034-4fc7-4ace-ba50-1e4990083670",
+      "name": "Doublon ?"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4",
+          "mode": "list",
+          "cachedResultName": "crm_leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nom": "={{ $('Calcul du score').item.json.nom }}",
+            "entreprise": "={{ $('Calcul du score').item.json.entreprise }}",
+            "email": "={{ $('Calcul du score').item.json.email }}",
+            "service": "={{ $('Calcul du score').item.json.service }}",
+            "budget": "={{ $('Calcul du score').item.json.budget }}",
+            "date": "={{ $now.toISO() }}",
+            "score": "={{ $('Calcul du score').item.json.score }}",
+            "priorite": "={{ $('Calcul du score').item.json.priorite }}",
+            "statut": "message en attente de validation"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "nom",
+              "displayName": "nom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "entreprise",
+              "displayName": "entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "priorite",
+              "displayName": "priorite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1776,
+        16
+      ],
+      "id": "2aa5335b-2f88-4f58-a90c-80b52599fb74",
+      "name": "Ajouter au CRM",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DuSOWJj9lVnqmJJ4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "=define",
+        "text": "=Tu es assistant commercial d'une agence qui propose : développement web, applications mobiles, solutions IA et conseil.\n\nRédige un court e-mail de suivi en français (5 à 7 lignes maximum) pour ce prospect :\n- Nom : {{ $('Calcul du score').item.json.nom }}\n- Entreprise : {{ $('Calcul du score').item.json.entreprise }}\n- Besoin : {{ $('Calcul du score').item.json.resume }}\n- Priorité : {{ $('Calcul du score').item.json.priorite }}\n\nRègles de ton :\n- chaud : proposer un appel cette semaine\n- tiède : proposer d'envoyer une documentation et un rendez-vous plus tard\n- froid : message poli avec des ressources générales\n\nN'invente aucun prix ni aucune promesse. Termine par \"Cordialement, l'équipe commerciale\".",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1984,
+        16
+      ],
+      "id": "6b787b67-7fc4-415f-9e58-6ac23eb2ee69",
+      "name": "Rédaction message"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        224
+      ],
+      "id": "2b2fdc82-a2e8-41fa-b2a2-a9b524dc31e2",
+      "name": "Ollama Chat Model1",
+      "credentials": {
+        "ollamaApi": {
+          "id": "rChguoOANVKGswKZ",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Validation du message",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Décision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approuver"
+                  },
+                  {
+                    "option": "Refuser"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2528,
+        64
+      ],
+      "id": "5814a163-2a68-42ad-ba4a-cb4785cba7d6",
+      "name": "Validation humaine",
+      "webhookId": "326c814a-f8a0-453a-b30b-92ef504c50ad"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ea6fd82a-f879-4743-bc50-c1005f85c3f8",
+              "leftValue": "={{ $json[\"Décision\"] }}",
+              "rightValue": "Approuver",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2736,
+        64
+      ],
+      "id": "0ccf57c5-adef-48e3-8e34-7ae6a13a6d12",
+      "name": "Approuvé ?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "65081196-3659-4ea8-830f-830f54a99948",
+              "name": "statut",
+              "value": "doublon, aucun ajout",
+              "type": "string"
+            },
+            {
+              "id": "1e8d1e98-6d0f-4f84-a171-ba18b579ec66",
+              "name": "email",
+              "value": "={{ $('Calcul du score').item.json.email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1760,
+        192
+      ],
+      "id": "7ec38f71-0baa-4400-9251-85b0effba554",
+      "name": "Doublon détecté"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9985b03a-8160-447c-9092-f898efaaa5a9",
+              "name": "lien_validation",
+              "value": "={{ $execution.resumeFormUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2320,
+        48
+      ],
+      "id": "5e56d499-8224-42ef-a0ac-aa60fcfc25e5",
+      "name": "Lien de validation"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4",
+          "mode": "list",
+          "cachedResultName": "crm_leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('Calcul du score').item.json.email }}",
+            "statut": "message approuvé"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "nom",
+              "displayName": "nom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "entreprise",
+              "displayName": "entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priorite",
+              "displayName": "priorite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2976,
+        0
+      ],
+      "id": "ebdfa8fe-5e9c-4b6c-99a7-014d16e2a532",
+      "name": "CRM : approuvé",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DuSOWJj9lVnqmJJ4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4",
+          "mode": "list",
+          "cachedResultName": "crm_leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIlzPvg9FVXl-tX2BUTvJRnwM2qyYJC-ELhTMyxjcN4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('Calcul du score').item.json.email }}",
+            "statut": "message refusé, non envoyé"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "nom",
+              "displayName": "nom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "entreprise",
+              "displayName": "entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priorite",
+              "displayName": "priorite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2976,
+        176
+      ],
+      "id": "02fe0bdc-2b87-4e4b-8432-d3e1e4d49820",
+      "name": "CRM : refusé",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DuSOWJj9lVnqmJJ4",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Normaliser champs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normaliser champs": {
+      "main": [
+        [
+          {
+            "node": "Extraction besoin (LLM)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extraction besoin (LLM)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraction besoin (LLM)": {
+      "main": [
+        [
+          {
+            "node": "Parser réponse LLM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser réponse LLM": {
+      "main": [
+        [
+          {
+            "node": "Calcul du score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcul du score": {
+      "main": [
+        [
+          {
+            "node": "Chercher doublon CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chercher doublon CRM": {
+      "main": [
+        [
+          {
+            "node": "Doublon ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doublon ?": {
+      "main": [
+        [
+          {
+            "node": "Ajouter au CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Doublon détecté",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ajouter au CRM": {
+      "main": [
+        [
+          {
+            "node": "Rédaction message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Rédaction message",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rédaction message": {
+      "main": [
+        [
+          {
+            "node": "Lien de validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validation humaine": {
+      "main": [
+        [
+          {
+            "node": "Approuvé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lien de validation": {
+      "main": [
+        [
+          {
+            "node": "Validation humaine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approuvé ?": {
+      "main": [
+        [
+          {
+            "node": "CRM : approuvé",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "CRM : refusé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2d3f5540-1441-4670-a94b-686dd337266d",
+  "meta": {
+    "instanceId": "fc327fd0fe63554f65205262f06703229766bc4f334038cff875966dfbcf17dc"
+  },
+  "nodeGroups": [],
+  "id": "O2xKbL1diByvBpMa",
+  "tags": []
+}
