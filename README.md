@@ -1,9 +1,9 @@
 # AI Sales Lead Qualification Agent
 
 Agent de qualification de prospects construit avec **n8n**, un modèle local **Ollama (llama3.2:3b)** et **Google Sheets** comme CRM simulé.
-Mini-projet S10, Applications professionnelles en Agentic AI, ENSET Mohammedia, Master TNPEIC (2026-2027).
+Mini-projet, Applications professionnelles en Agentic AI, Master TNPEIC (2026-2027),ENSET Mohammedia.
 
-**Binôme XX** : [Nom Prénom 1], [Nom Prénom 2]
+**Binôme** : EL ANOUZI Mariem, HARCHA Dounia
 
 ## Problème résolu
 
