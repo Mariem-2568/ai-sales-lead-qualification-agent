@@ -33,13 +33,8 @@ Si l'e-mail existe déjà, le workflow s'arrête sur le nœud **Doublon détect�
 
 ## Architecture
 
-```
-Formulaire → Normaliser champs → Extraction besoin (LLM) → Parser réponse LLM
-→ Calcul du score → Chercher doublon CRM → Doublon ?
-   ├─ non → Ajouter au CRM → Rédaction message (LLM) → Lien de validation
-   │        → Validation humaine → Approuvé ? → CRM : approuvé / CRM : refusé
-   └─ oui → Doublon détecté (arrêt)
-```
+<img width="1197" height="1600" alt="WhatsApp Image 2026-12-04 at 18 14 49" src="https://github.com/user-attachments/assets/e8d0a1c6-4c2f-47c6-94cf-4937b43ff90c" />
+
 
 ## Prérequis
 
